@@ -31,14 +31,15 @@ pipeline {
             steps {
                 bat '''
                 call venv\\Scripts\\activate
-                pytest tests --alluredir=reports\\allure-results
+                pytest tests --alluredir=reports/allure-results
                 '''
             }
         }
 
         stage('Generate Allure Report') {
             steps {
-                allure includeProperties: false,
+                allure commandline: 'allure',
+                       includeProperties: false,
                        jdk: '',
                        results: [[path: 'reports/allure-results']]
             }
