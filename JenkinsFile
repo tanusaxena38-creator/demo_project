@@ -36,14 +36,6 @@ pipeline {
             }
         }
 
-        stage('Check Allure') {
-            steps {
-                bat 'echo Checking Allure'
-                bat 'dir "C:\\allure-2.37.0 (2)\\allure-2.37.0\\bin"'
-                bat '"C:\\allure-2.37.0 (2)\\allure-2.37.0\\bin\\allure.bat" --version'
-            }
-        }
-
         stage('Generate Allure Report') {
             steps {
                 allure commandline: 'allure',
